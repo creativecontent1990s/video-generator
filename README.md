@@ -2,6 +2,25 @@
 
 A Go-based Kubernetes CronJob that automatically generates videos using the HeyGen AI platform and stores them locally.
 
+## Table of Contents
+
+- [Features](#features)
+- [Architecture](#architecture)
+- [Prerequisites](#prerequisites)
+- [Project Structure](#project-structure)
+- [Local Development](#local-development)
+- [Docker](#docker)
+- [Kubernetes Deployment](#kubernetes-deployment)
+- [Configuration](#configuration)
+- [Monitoring](#monitoring)
+- [Troubleshooting](#troubleshooting)
+- [HeyGen API Reference](#heygen-api-reference)
+- [Security Best Practices](#security-best-practices)
+- [Cost Considerations](#cost-considerations)
+- [Cleanup](#cleanup)
+- [License](#license)
+- [Support](#support)
+
 ## Features
 
 - Automated video generation using HeyGen API
