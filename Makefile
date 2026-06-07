@@ -1,5 +1,5 @@
 .PHONY: help build run test docker-build docker-run k8s-deploy k8s-delete clean
-
+#comment
 # Variables
 APP_NAME = heygen-cronjob
 DOCKER_IMAGE = heygen-video-generator
