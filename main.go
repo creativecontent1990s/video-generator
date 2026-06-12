@@ -19,11 +19,20 @@ import (
 )
 
 const (
-	heyGenAPIBaseURL = "https://api.heygen.com"
-	videoOutputDir   = "/Users/ashishkumar/aivideo"
-	pollInterval     = 10 * time.Second
-	maxPollAttempts  = 180 // 30 minutes max (180 * 10 seconds)
+	heyGenAPIBaseURL      = "https://api.heygen.com"
+	defaultVideoOutputDir = "/videos"
+	pollInterval          = 10 * time.Second
+	maxPollAttempts       = 180 // 30 minutes max (180 * 10 seconds)
 )
+
+// getVideoOutputDir returns the directory videos are saved to, overridable
+// via VIDEO_OUTPUT_DIR.
+func getVideoOutputDir() string {
+	if dir := os.Getenv("VIDEO_OUTPUT_DIR"); dir != "" {
+		return dir
+	}
+	return defaultVideoOutputDir
+}
 
 // HeyGenClient handles interactions with HeyGen API
 type HeyGenClient struct {
@@ -388,7 +397,7 @@ func main() {
 	// Generate unique filename
 	timestamp := time.Now().Format("20060102_150405")
 	filename := fmt.Sprintf("heygen_video_%s_%s.mp4", timestamp, uuid.New().String()[:8])
-	outputPath := filepath.Join(videoOutputDir, filename)
+	outputPath := filepath.Join(getVideoOutputDir(), filename)
 
 	// Download video
 	if err := client.DownloadVideo(ctx, status.Data.VideoURL, outputPath); err != nil {

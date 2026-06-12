@@ -4,7 +4,11 @@ Reusable workflows for developing and operating this project.
 
 ## Local development
 
-- **Run locally**: set `HEY_GEN_AUTH_KEY`, then `make run` (or `go run main.go`).
+- **Run locally**: set `HEY_GEN_AUTH_KEY` and a story (`STORY_TEXT` or
+  `STORY_FILE`), then `make run` (or `go run main.go`).
+- **Output directory**: videos are saved to `/videos` by default; override
+  with `VIDEO_OUTPUT_DIR` (useful for local runs, e.g.
+  `VIDEO_OUTPUT_DIR=./out`).
 - **Build a binary**: `make build` produces `./heygen-cronjob`.
 - **Format & lint**: `make fmt` then `make lint` before committing Go changes.
 - **Test**: `make test` runs `go test -v ./...`.

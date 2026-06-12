@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: heygen-video-generator
+  namespace: heygen
+  labels:
+    app: heygen-video-generator
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 2400
+      template:
+        metadata:
+          labels:
+            app: heygen-video-generator
+        spec:
+          serviceAccountName: heygen-cronjob
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: heygen-cronjob
+              image: heygen-video-generator:latest
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: HEY_GEN_AUTH_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: heygen-secrets
+                      key: auth-key
+                - name: VIDEO_OUTPUT_DIR
+                  value: "/videos"
+                - name: STORY_TEXT
+                  value: "Replace this with the story you want narrated in the generated video."
+              volumeMounts:
+                - name: video-storage
+                  mountPath: /videos
+                - name: tmp
+                  mountPath: /tmp
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              resources:
+                requests:
+                  memory: "128Mi"
+                  cpu: "100m"
+                limits:
+                  memory: "512Mi"
+                  cpu: "500m"
+          volumes:
+            - name: video-storage
+              persistentVolumeClaim:
+                claimName: heygen-video-storage
+            - name: tmp
+              emptyDir: {}
