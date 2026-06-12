@@ -1,0 +1,15 @@
+# Build artifacts
+/heygen-cronjob
+/heygen-cronjob.exe
+
+# Local video output
+/out/
+/videos/
+
+# Environment files
+.env
+*.local
+
+# OS / editor files
+.DS_Store
+Thumbs.db
