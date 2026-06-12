@@ -67,6 +67,8 @@ video-generator/
 
 ## Local Development
 
+## 
+
 ### Setup
 
 1. Install dependencies:
